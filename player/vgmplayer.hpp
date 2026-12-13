@@ -337,6 +337,8 @@ protected:
 	
 	UINT8 _playState;
 	UINT8 _psTrigger;	// used to temporarily trigger special commands
+	REGISTER_WRITE_CB _registerWriteCb;
+	void* _registerWriteCbParam;
 	//PLAYER_EVENT_CB _eventCbFunc;
 	//void* _eventCbParam;
 	//PLAYER_FILEREQ_CB _fileReqCbFunc;
