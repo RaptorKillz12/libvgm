@@ -217,7 +217,7 @@ void VGMPlayer::SetRegisterWriteCallback(REGISTER_WRITE_CB callback, void* userP
 void VGMPlayer::NotifyRegisterWrite(UINT8 chipType, UINT8 chipID, UINT8 port, UINT8 reg, UINT8 data)
 {
 	if (_registerWriteCb != NULL && !(_playState & PLAYSTATE_SEEK))
-		_registerWriteCb(_registerWriteCbParam, _playSmpl, chipType, chipID, port, reg, data);
+		_registerWriteCb(_registerWriteCbParam, Tick2Sample(_fileTick), chipType, chipID, port, reg, data);
 }
 
 VGMPlayer::~VGMPlayer()
