@@ -1028,6 +1028,7 @@ void VGMPlayer::Cmd_SN76489(void)
 	if (cDev == NULL || cDev->write8 == NULL)
 		return;
 	
+	NotifyRegisterWrite(chipType, chipID, 0, 0, fData[0x01]);
 	cDev->write8(cDev->base.defInf.dataPtr, SN76496_W_REG, fData[0x01]);
 	return;
 }
@@ -1040,6 +1041,7 @@ void VGMPlayer::Cmd_Reg8_Data8(void)
 	if (cDev == NULL || cDev->write8 == NULL)
 		return;
 	
+	NotifyRegisterWrite(chipType, chipID, 0, fData[0x01], fData[0x02]);
 	SendYMCommand(cDev, 0, fData[0x01], fData[0x02]);
 	return;
 }
@@ -1052,6 +1054,7 @@ void VGMPlayer::Cmd_CPort_Reg8_Data8(void)
 	if (cDev == NULL || cDev->write8 == NULL)
 		return;
 	
+	NotifyRegisterWrite(chipType, chipID, fData[0x00] & 0x01, fData[0x01], fData[0x02]);
 	SendYMCommand(cDev, fData[0x00] & 0x01, fData[0x01], fData[0x02]);
 	return;
 }
