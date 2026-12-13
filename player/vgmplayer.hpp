@@ -381,8 +381,7 @@ protected:
 	UINT32 _v101ym2413clock;
 	UINT32 _v101ym2612clock;
 	UINT32 _v101ym2151clock;
-	REGISTER_WRITE_CB _registerWriteCb;
-	void* _registerWriteCbParam;
+
 };
 
 #endif	// __VGMPLAYER_HPP__
