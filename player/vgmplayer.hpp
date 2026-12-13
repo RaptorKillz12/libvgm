@@ -52,6 +52,8 @@ struct VGM_PLAY_OPTIONS
 class VGMPlayer : public PlayerBase
 {
 public:
+	typedef void (*REGISTER_WRITE_CB)(void* userParam, UINT32 sample, UINT8 chipType, UINT8 chipID, UINT8 port, UINT8 reg, UINT8 data);
+	void SetRegisterWriteCallback(REGISTER_WRITE_CB callback, void* userParam);
 	struct DEVLOG_CB_DATA
 	{
 		VGMPlayer* player;
@@ -225,6 +227,7 @@ protected:
 	void ParseFile(UINT32 ticks);
 
 	void ParseFileForFMClocks();
+	void NotifyRegisterWrite(UINT8 chipType, UINT8 chipID, UINT8 port, UINT8 reg, UINT8 data);
 	
 	// --- VGM command functions ---
 	void Cmd_invalid(void);
@@ -334,6 +337,8 @@ protected:
 	
 	UINT8 _playState;
 	UINT8 _psTrigger;	// used to temporarily trigger special commands
+	REGISTER_WRITE_CB _registerWriteCb;
+	void* _registerWriteCbParam;
 	//PLAYER_EVENT_CB _eventCbFunc;
 	//void* _eventCbParam;
 	//PLAYER_FILEREQ_CB _fileReqCbFunc;
