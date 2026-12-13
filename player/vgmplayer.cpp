@@ -147,7 +147,9 @@ VGMPlayer::VGMPlayer() :
 	_playSmpl(0),
 	_curLoop(0),
 	_playState(0x00),
-	_psTrigger(0x00)
+	_psTrigger(0x00),
+	_registerWriteCb(NULL),
+	_registerWriteCbParam(NULL)
 {
 	UINT8 retVal;
 	UINT16 optChip;
@@ -200,6 +202,18 @@ VGMPlayer::VGMPlayer() :
 	memset(&_pcmComprTbl, 0x00, sizeof(PCM_COMPR_TBL));
 	_tagList[0] = NULL;
 	return;
+}
+
+void VGMPlayer::SetRegisterWriteCallback(REGISTER_WRITE_CB callback, void* userParam)
+{
+	_registerWriteCb = callback;
+	_registerWriteCbParam = userParam;
+}
+
+void VGMPlayer::NotifyRegisterWrite(UINT8 chipType, UINT8 chipID, UINT8 port, UINT8 reg, UINT8 data)
+{
+	if (_registerWriteCb != NULL)
+		_registerWriteCb(_registerWriteCbParam, Tick2Sample(_fileTick), chipType, chipID, port, reg, data);
 }
 
 VGMPlayer::~VGMPlayer()
